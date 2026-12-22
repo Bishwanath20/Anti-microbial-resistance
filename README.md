@@ -2,8 +2,6 @@
 
 RAIDR predicts antimicrobial resistance (AMR) of *Klebsiella pneumoniae* from whole-genome data, and **knows when not to predict**. Instead of always answering "Resistant" or "Susceptible", it uses conformal prediction to abstain on uncertain cases, sends them to an expert, and retrains automatically from the expert's labels.
 
-B.Tech Stage-I project, Dept. of CSE (AI & ML), Sphoorthy Engineering College (Autonomous), batch 2023–2027.
-
 | Verdict | Meaning |
 |---|---|
 | **Works** | Predicted susceptible, with high confidence |
@@ -13,8 +11,6 @@ B.Tech Stage-I project, Dept. of CSE (AI & ML), Sphoorthy Engineering College (A
 ---
 
 ## How it works
-
-![RAIDR architecture](docs/raidr_architecture_short.png)
 
 1. **Input** — a clinician signs in to the Streamlit dashboard and enters a genome ID.
 2. **Genome fingerprint** — the genome's feature vector is loaded from `genome_fingerprints.npz` (k-mer fingerprint, k = 6, 4096 features).
