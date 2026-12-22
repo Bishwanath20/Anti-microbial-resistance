@@ -33,7 +33,7 @@ Outputs:
   results/day7_kg_comparison.csv     — drug-level comparison table
 
 Usage:
-  python src/day7_knowledge_graph.py
+  python src/d7_knowledge_graph.py
 """
 
 import os, sys, json, warnings, tempfile

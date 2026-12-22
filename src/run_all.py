@@ -26,13 +26,13 @@ SRC  = os.path.join(BASE, "src")
 LOCK_FILE = Path(BASE) / "results" / ".pipeline.lock"
 
 DAYS = {
-    1: ("day1_augment_and_train.py",   "Synthetic gene augmentation + RF training"),
-    2: ("day2_conformal_abstention.py","Conformal calibration + abstention"),
-    3: ("day3_review_loop.py",          "Expert review loop demo"),
-    4: ("day4_xai_and_pipeline.py",     "XAI attribution + batch inference"),
-    5: ("day5_evaluate.py",             "Final evaluation"),
-    6: ("day6_temporal_shift.py",       "Simulated temporal shift analysis"),
-    7: ("day7_knowledge_graph.py",      "Resistance knowledge graph (CARD)"),
+    1: ("d1_augment_and_train.py",   "Synthetic gene augmentation + RF training"),
+    2: ("d2_conformal_abstention.py","Conformal calibration + abstention"),
+    3: ("d3_review_loop.py",          "Expert review loop demo"),
+    4: ("d4_xai_and_pipeline.py",     "XAI attribution + batch inference"),
+    5: ("d5_evaluate.py",             "Final evaluation"),
+    6: ("d6_temporal_shift.py",       "Simulated temporal shift analysis"),
+    7: ("d7_knowledge_graph.py",      "Resistance knowledge graph (CARD)"),
 }
 
 

@@ -7,7 +7,7 @@ Produces:
   results/day5_abstain_analysis.csv — breakdown of abstain cases
 
 Usage:
-  python src/day5_evaluate.py
+  python src/d5_evaluate.py
 """
 
 import os, json, warnings

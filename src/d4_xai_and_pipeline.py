@@ -9,7 +9,7 @@ Steps:
   5. Batch inference demo on all test genomes.
 
 Usage:
-  python src/day4_xai_and_pipeline.py
+  python src/d4_xai_and_pipeline.py
 """
 
 import os, sys, json, warnings, time

@@ -11,7 +11,7 @@ Pipeline:
   5. Save models + per-drug metrics to models/ and results/.
 
 Usage:
-  python src/day1_augment_and_train.py
+  python src/d1_augment_and_train.py
 """
 
 import os, json, warnings, gc, tempfile

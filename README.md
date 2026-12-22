@@ -59,11 +59,11 @@ Major Project/
 │   └── retrain_trigger.json       # written when ≥50 new expert labels exist
 ├── src/
 │   ├── run_all.py                 # ← run this to execute everything
-│   ├── day1_augment_and_train.py
-│   ├── day2_conformal_abstention.py
-│   ├── day3_review_loop.py
-│   ├── day4_xai_and_pipeline.py
-│   └── day5_evaluate.py
+│   ├── d1_augment_and_train.py
+│   ├── d2_conformal_abstention.py
+│   ├── d3_review_loop.py
+│   ├── d4_xai_and_pipeline.py
+│   └── d5_evaluate.py
 ├── models/
 │   ├── rf_<drug>.pkl              # per-drug Random Forest
 │   └── conformal_thresholds.json  # per-drug calibrated τ values
@@ -104,11 +104,11 @@ python src\run_all.py
 
 Or run each day individually:
 ```bash
-python src\day1_augment_and_train.py
-python src\day2_conformal_abstention.py
-python src\day3_review_loop.py
-python src\day4_xai_and_pipeline.py
-python src\day5_evaluate.py
+python src\d1_augment_and_train.py
+python src\d2_conformal_abstention.py
+python src\d3_review_loop.py
+python src\d4_xai_and_pipeline.py
+python src\d5_evaluate.py
 ```
 
 ### 4. Open the notebooks

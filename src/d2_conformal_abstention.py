@@ -15,7 +15,7 @@ Implementation:
   6. Save calibrated thresholds, predictions, and metrics.
 
 Usage:
-  python src/day2_conformal_abstention.py
+  python src/d2_conformal_abstention.py
 """
 
 import os, json, warnings

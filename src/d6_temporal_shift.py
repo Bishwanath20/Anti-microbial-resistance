@@ -28,7 +28,7 @@ Outputs:
   data/genome_temporal_splits.csv      — genome_id + temporal_split column
 
 Usage:
-  python src/day6_temporal_shift.py
+  python src/d6_temporal_shift.py
 """
 
 import os, json, warnings

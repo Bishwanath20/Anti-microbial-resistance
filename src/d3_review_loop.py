@@ -10,10 +10,10 @@ Flow:
   5. Default run (no flags): simulates 60 expert labels to test the pipeline.
 
 Usage:
-  python src/day3_review_loop.py                         # demo simulation
-  python src/day3_review_loop.py --interactive           # CLI review of Abstain cases
-  python src/day3_review_loop.py --import batch.csv      # bulk label import
-  python src/day3_review_loop.py --status                # show current label count
+  python src/d3_review_loop.py                         # demo simulation
+  python src/d3_review_loop.py --interactive           # CLI review of Abstain cases
+  python src/d3_review_loop.py --import batch.csv      # bulk label import
+  python src/d3_review_loop.py --status                # show current label count
 
 n8n integration:
   Flask API (/retrain_status) returns the trigger JSON.
