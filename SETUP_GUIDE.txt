@@ -1,0 +1,106 @@
+=========================================================
+  KNOWING WHEN NOT TO PRESCRIBE
+  Calibrated Abstention for Genomic AMR Prediction
+  Setup & Run Guide
+=========================================================
+
+REQUIREMENTS
+  - Python 3.12 or 3.14  (use the same Python you used before)
+  - ~4 GB disk (models + results)
+
+QUICK INSTALL
+  cd "D:\MAJOR PROJECT"
+  pip install -r requirements.txt
+
+=========================================================
+STEP-BY-STEP (if running from scratch)
+=========================================================
+
+  *** You already completed steps 1-4 ***
+  Your data folder has: amr_final.csv, genome_fingerprints.npz, genome_splits.csv
+
+  Step 1:  python step1_check.py          (inspect raw data)
+  Step 2:  python step2_clean.py          (filter labels)
+  Step 3a: python step3a_subset.py        (select 5000 genomes)
+  Step 3b: python step3b_download.py      (download .fna files)
+  Step 3c: python step3c_validate.py      (validate, align labels)
+  Step 4a: python step4a_fingerprint.py   (k-mer features)
+  Step 4b: python step4b_splits.py        (clade splits)
+
+  Then run the full ML pipeline:
+
+  python src\run_all.py                   (runs Day 1 → Day 5)
+
+  OR individually:
+  python src\day1_augment_and_train.py    (RF models, ~5-10 min)
+  python src\day2_conformal_abstention.py (calibration)
+  python src\day3_review_loop.py          (expert review demo)
+  python src\day4_xai_and_pipeline.py     (XAI + batch inference)
+  python src\day5_evaluate.py             (final metrics)
+
+=========================================================
+FOLDER STRUCTURE EXPECTED
+=========================================================
+
+  D:\MAJOR PROJECT\
+  ├── data\
+  │   ├── amr_final.csv             ← from step 3c
+  │   ├── genome_fingerprints.npz   ← from step 4a
+  │   ├── genome_splits.csv         ← from step 4b
+  │   └── genomes\                  ← .fna files from step 3b
+  ├── src\
+  │   ├── run_all.py
+  │   ├── day1_augment_and_train.py
+  │   ├── day2_conformal_abstention.py
+  │   ├── day3_review_loop.py
+  │   ├── day4_xai_and_pipeline.py
+  │   └── day5_evaluate.py
+  ├── models\                       ← created by day1
+  ├── results\                      ← created by day1
+  ├── notebooks\
+  │   ├── 01_data_exploration.ipynb
+  │   └── 02_model_training.ipynb
+  ├── requirements.txt
+  ├── README.md
+  └── SETUP_GUIDE.txt
+
+=========================================================
+OUTPUTS PRODUCED
+=========================================================
+
+  models\rf_<drug>.pkl              -- trained classifier per drug
+  models\conformal_thresholds.json  -- calibrated tau per drug
+  data\synthetic_gene_features.npz  -- gene presence/absence matrix
+  results\day1_metrics.json         -- RF training metrics
+  results\day2_predictions.csv      -- Works/Won't Work/Abstain
+  data\expert_labels.csv            -- expert review labels
+  data\retrain_trigger.json         -- n8n retraining hook
+  results\day4_xai_importance.json  -- feature importance per drug
+  results\day5_summary.csv          -- final evaluation table
+
+=========================================================
+NOTEBOOKS
+=========================================================
+
+  jupyter notebook notebooks\
+
+  01_data_exploration.ipynb  -- EDA, PCA plots, label distribution
+  02_model_training.ipynb    -- training metrics, verdict distribution,
+                                calibration curves, XAI
+
+=========================================================
+n8n AUTOMATION (future step)
+=========================================================
+
+  1. Run prediction server:
+     python src\day3_review_loop.py --serve --port 5050
+
+  2. n8n HTTP Request node:
+     POST http://localhost:5050/predict
+     Body: { "genome_id": "573.xxxx", "drug": "ciprofloxacin" }
+
+  3. Retrain trigger:
+     When data\retrain_trigger.json exists → n8n fires:
+     python src\run_all.py --from 1
+
+=========================================================

@@ -1,0 +1,21 @@
+# AMR Calibrated Abstention Project — Dependencies
+# Install with: pip install -r requirements.txt
+#
+# Tested with Python 3.12 (miniforge3) and Python 3.14 (python.org)
+# All packages available on PyPI — no conda-only dependencies.
+
+numpy>=1.26.0
+pandas>=2.1.0
+scikit-learn>=1.4.0
+joblib>=1.3.0
+matplotlib>=3.8.0
+altair>=5.0.0
+streamlit>=1.46.0
+streamlit-authenticator>=0.4.2
+reportlab>=4.0.0
+notebook>=7.0.0
+jupyter>=1.0.0
+ipykernel>=6.0.0
+flask>=3.0.0
+flask-cors>=4.0.0
+networkx>=3.2.1
