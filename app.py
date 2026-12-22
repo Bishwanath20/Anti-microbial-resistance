@@ -49,7 +49,7 @@ DATA_DIR  = BASE / "data"
 MODEL_DIR = BASE / "models"
 RES_DIR   = BASE / "results"
 
-N8N_WEBHOOK = "https://raidr.app.n8n.cloud/webhook/raidr-retrain"   # ← your n8n URL
+N8N_WEBHOOK = os.getenv("N8N_WEBHOOK", "")
 
 # ══════════════════════════════════════════════════════════════════════════════
 # AUTHENTICATION CONFIG

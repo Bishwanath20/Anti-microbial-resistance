@@ -111,8 +111,9 @@ This creates the models in `models/` (`rf_<drug>.pkl` and the calibrated thresho
 ### 3. Run the system (three terminals)
 
 ```bash
-# Terminal 1 — retraining watcher (set your own n8n webhook URL)
-python src/retrain_watcher.py --webhook <YOUR_N8N_WEBHOOK_URL> --interval 30
+# Terminal 1 — set the private n8n URL, then start the watcher
+$env:N8N_WEBHOOK = "<YOUR_N8N_WEBHOOK_URL>"
+python src/retrain_watcher.py --interval 30
 
 # Terminal 2 — REST API
 python src/api.py

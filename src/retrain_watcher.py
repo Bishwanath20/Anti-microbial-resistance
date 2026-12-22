@@ -13,7 +13,7 @@ Uses stdlib only (urllib, json, subprocess, shutil, pathlib).
 
 Usage:
     python src/retrain_watcher.py \\
-        --webhook https://raidr.app.n8n.cloud/webhook/raidr-retrain \\
+        --webhook $env:N8N_WEBHOOK \
         --interval 30
 """
 
@@ -37,7 +37,7 @@ ARCHIVE_DIR  = BASE_DIR / "data" / "expert_labels_archive"
 RUN_ALL      = BASE_DIR / "src" / "run_all.py"
 
 # ── Defaults ───────────────────────────────────────────────────────────────
-DEFAULT_WEBHOOK  = "https://raidr.app.n8n.cloud/webhook/raidr-retrain"
+DEFAULT_WEBHOOK  = os.getenv("N8N_WEBHOOK", "")
 LABEL_THRESHOLD  = 50
 CHECK_INTERVAL   = 30          # seconds
 
