@@ -22,8 +22,6 @@ RAIDR predicts antimicrobial resistance (AMR) of *Klebsiella pneumoniae* from wh
 8. **Automatic retraining** — `retrain_watcher.py` runs `run_all.py`, which retrains and recalibrates the models.
 9. **n8n alert** — the watcher posts `retrain_started`, `retrain_complete` or `retrain_failed` to an n8n Cloud webhook, and the workflow e-mails the administrator.
 
-The high-level design is in [`docs/raidr_high_level_design.png`](docs/raidr_high_level_design.png).
-
 ---
 
 ## Repository structure
